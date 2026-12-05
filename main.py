@@ -71,6 +71,8 @@ def pick(drafts):
         if champion_key is None or key > champion_key:
             champion_key = key
             champion = text
+    if champion is None:
+        raise ValueError("no draft survived the gate")
     return champion
 def publish(text):
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
